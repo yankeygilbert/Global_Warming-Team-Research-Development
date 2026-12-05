@@ -125,3 +125,17 @@ theme_report <- theme_minimal(base_size = 12) +
 save_fig <- function(name, plot, w = 8, h = 5) {
   ggsave(file.path(out_dir, name), plot, width = w, height = h, dpi = 300, bg = "white")
 }
+
+#Abdul Rasheed
+# Figure 4: all countries ranked by z score -----------------------------------
+fig4 <- ggplot(res, aes(reorder(Country, z), z, fill = group)) +
+  geom_col() +
+  geom_hline(yintercept = c(-2, 2), linetype = "dotted") +
+  scale_fill_manual(values = cols, name = NULL) +
+  labs(title = "How far each country's warming rate sits from the benchmark",
+       subtitle = "z score = difference in slopes divided by combined uncertainty",
+       x = "Countries (ranked)", y = "z score") +
+  theme_report +
+  theme(axis.text.x = element_blank(), panel.grid.major.x = element_blank())
+save_fig("fig6_z_scores.png", fig4)
+
