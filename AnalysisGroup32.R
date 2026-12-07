@@ -126,6 +126,38 @@ save_fig <- function(name, plot, w = 8, h = 5) {
   ggsave(file.path(out_dir, name), plot, width = w, height = h, dpi = 300, bg = "white")
 }
 
+#Lohita
+# Figure 2: histogram of country warming rates with normal (bell) curve ------
+m_s <- mean(res$slope_dec); sd_s <- sd(res$slope_dec); bw <- 0.025
+cat("\nShapiro-Wilk normality test on country slopes:\n")
+print(shapiro.test(res$slope_dec))
+
+fig2 <- ggplot(res, aes(slope_dec)) +
+  geom_histogram(binwidth = bw, fill = "#9AA5AB", colour = "white") +
+  stat_function(fun = function(x) dnorm(x, m_s, sd_s) * nrow(res) * bw,
+                xlim = c(0, 0.5), n = 300, colour = "#C0392B", linewidth = 1.1) +
+  coord_cartesian(xlim = c(0, 0.5)) +
+  geom_vline(xintercept = bench_slope * 10, linetype = "dashed") +
+  annotate("text", x = bench_slope * 10, y = Inf, vjust = 1.5, hjust = -0.1,
+           label = "Benchmark", size = 3.5) +
+  labs(title = "Distribution of country warming rates, 1961\u20132022",
+       subtitle = sprintf("Red curve: normal distribution (mean %.2f, SD %.2f \u00B0C per decade); dashed line: benchmark",
+                          m_s, sd_s),
+       x = "Warming rate (\u00B0C per decade)", y = "Number of countries") +
+  theme_report
+save_fig("fig3_slope_histogram_normal.png", fig2)
+
+# Figure 2b: same histogram coloured by group -------------------------------
+fig2b <- ggplot(res, aes(slope_dec, fill = group)) +
+  geom_histogram(binwidth = bw, colour = "white") +
+  geom_vline(xintercept = bench_slope * 10, linetype = "dashed", linewidth = 0.8) +
+  scale_fill_manual(values = cols, name = NULL) +
+  labs(title = "Country warming rates by significance group",
+       subtitle = "Dashed line: average-country benchmark",
+       x = "Warming rate (\u00B0C per decade)", y = "Number of countries") +
+  theme_report
+save_fig("fig3b_slope_histogram_groups.png", fig2b)
+
 #Abdul Rasheed
 # Figure 4: all countries ranked by z score -----------------------------------
 fig4 <- ggplot(res, aes(reorder(Country, z), z, fill = group)) +
