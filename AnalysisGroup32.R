@@ -126,7 +126,7 @@ save_fig <- function(name, plot, w = 8, h = 5) {
   ggsave(file.path(out_dir, name), plot, width = w, height = h, dpi = 300, bg = "white")
 }
 
-#Lohita
+#Lohitha
 # Figure 2: histogram of country warming rates with normal (bell) curve ------
 m_s <- mean(res$slope_dec); sd_s <- sd(res$slope_dec); bw <- 0.025
 cat("\nShapiro-Wilk normality test on country slopes:\n")
