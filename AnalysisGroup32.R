@@ -186,3 +186,34 @@ fig4 <- ggplot(res, aes(reorder(Country, z), z, fill = group)) +
   theme(axis.text.x = element_blank(), panel.grid.major.x = element_blank())
 save_fig("fig6_z_scores.png", fig4)
 
+
+# Contingency Table 
+# Each country is simply labelled "Faster" or "Slower" than the average-country
+# benchmark in each half of the period (is its slope above or below the
+# benchmark slope for that half?). No significance test is involved.
+#   H0: being faster in the later period is independent of being faster earlier
+#   H1: the two are associated
+vs_benchmark <- function(d, label) {
+  b_slope <- unname(coef(lm(anom ~ Year, data = d %>% group_by(Year) %>%
+                              summarise(anom = mean(anom), .groups = "drop")))["Year"])
+  d %>%
+    group_by(Country) %>%
+    summarise(slope = unname(coef(lm(anom ~ Year))["Year"]), .groups = "drop") %>%
+    mutate(!!label := factor(ifelse(slope > b_slope, "Faster", "Slower"),
+                             levels = c("Faster", "Slower"))) %>%
+    select(Country, all_of(label))
+}
+e2 <- vs_benchmark(filter(df, Year <= 1991), "early")
+l2 <- vs_benchmark(filter(df, Year >= 1992), "late")
+both2 <- inner_join(e2, l2, by = "Country")
+
+tab2 <- table(`1961-1991` = both2$early, `1992-2022` = both2$late)
+cat("\nSimple 2 x 2 table (rows: 1961-1991, columns: 1992-2022):\n")
+print(addmargins(tab2))
+cat("\nExpected counts if H0 were true (all should be 5 or more):\n")
+print(round(chisq.test(tab2)$expected, 1))
+print(chisq.test(tab2))   # R applies a continuity correction to 2 x 2 tables
+write.csv(as.data.frame.matrix(addmargins(tab2)),
+          file.path(out_dir, "contingency_table_2x2.csv"))
+
+cat("\nDone. Figures and country_warming_rates.csv saved in:", normalizePath(out_dir), "\n")
