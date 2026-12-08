@@ -126,7 +126,23 @@ save_fig <- function(name, plot, w = 8, h = 5) {
   ggsave(file.path(out_dir, name), plot, width = w, height = h, dpi = 300, bg = "white")
 }
 
-#Lohitha
+# Figures:
+
+# Figure 1: benchmark (average country) with its best fit line 
+fig1 <- ggplot(bench, aes(Year, anom)) +
+  geom_hline(yintercept = 0, colour = "grey70") +
+  geom_point(colour = "grey35", size = 1.8) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = "#C0392B",
+              fill = "#C0392B", alpha = 0.15) +
+  annotate("text", x = 1962, y = max(bench$anom) * 0.92, hjust = 0,
+           label = sprintf("Trend: %.2f \u00B0C per decade", bench_slope * 10),
+           colour = "#C0392B", fontface = "bold") +
+  labs(title = "Average-country surface temperature change, 1961\u20132022",
+       subtitle = "Anomaly relative to each country's 1961\u20131990 mean; line is the least squares fit",
+       x = "Year", y = "Temperature anomaly (\u00B0C)") +
+  theme_report
+save_fig("fig1_benchmark_trend.png", fig1)
+
 # Figure 2: histogram of country warming rates with normal (bell) curve ------
 m_s <- mean(res$slope_dec); sd_s <- sd(res$slope_dec); bw <- 0.025
 cat("\nShapiro-Wilk normality test on country slopes:\n")
@@ -158,7 +174,6 @@ fig2b <- ggplot(res, aes(slope_dec, fill = group)) +
   theme_report
 save_fig("fig3b_slope_histogram_groups.png", fig2b)
 
-#Abdul Rasheed
 # Figure 4: all countries ranked by z score -----------------------------------
 fig4 <- ggplot(res, aes(reorder(Country, z), z, fill = group)) +
   geom_col() +
