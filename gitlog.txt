@@ -1,0 +1,63 @@
+commit a2d11a8bba8bc0ebe0ae76c8e42407413aa450ec
+Author: melikajameiann <mj25ack@herts.ac.uk>
+Date:   Tue Dec 8 17:24:17 2026 +0000
+
+    Implement contingency table analysis for country slopes
+    
+    Added a function to create a contingency table comparing country performance over two periods and save results.
+
+commit b6f52725792f1e1d64a9b39d5aa806812d7ed6f0
+Author: melikajameiann <mj25ack@herts.ac.uk>
+Date:   Tue Dec 8 17:20:39 2026 +0000
+
+    Add benchmark trend and histogram figures
+    
+    Added figures for benchmark trends and country warming rates, including annotations and save functionality.
+
+commit 5f9d0c523597f8a5c336972797c253405fe804cb
+Author: Lohitha135 <lt25abo@herts.ac.uk>
+Date:   Mon Dec 7 14:05:27 2026 +0000
+
+    Added histogram for country warming rates
+
+commit 475f93c2e78753588286d7ef4495f898ac0ac9f9
+Author: Lohitha135 <lt25abo@herts.ac.uk>
+Date:   Mon Dec 7 13:59:31 2026 +0000
+
+    Histogram of country warming rates
+
+commit 568e524521d414701a0b04b738e3c08312d31bb8
+Author: Abdul Rasheed <rasheedmohammed160@gmail.com>
+Date:   Sat Dec 5 12:32:56 2026 +0000
+
+    Add figure for countries ranked by z score in warming rates
+
+commit 5781a143c1eb047e66e1871d1cfb72e8dc532431
+Author: yankeygilbert <gy25aaa@herts.ac.uk>
+Date:   Thu Dec 3 13:19:11 2026 +0000
+
+    Updated README.md
+
+commit 690036da6f46fc1fd37bbff802c515804d1176b6
+Author: yankeygilbert <gy25aaa@herts.ac.uk>
+Date:   Thu Dec 3 13:08:22 2026 +0000
+
+    Updated README.md
+
+commit bc148925d18dc4040b99de9e53d630d792f0f3d9
+Author: yankeygilbert <gy25aaa@herts.ac.uk>
+Date:   Thu Dec 3 13:01:15 2026 +0000
+
+    Added README.md
+
+commit 9a80cbe9a77026e82579af15c5a1be4807331fa7
+Author: yankeygilbert <gy25aaa@herts.ac.uk>
+Date:   Thu Dec 3 12:42:41 2026 +0000
+
+    Initial basecode Push on analysis
+
+commit 9b231e8511f9f145d4dba14bc65ed82b661f81e6
+Author: Gilbert Yankey <86690944+yankeygilbert@users.noreply.github.com>
+Date:   Fri Nov 13 14:29:45 2026 +0000
+
+    Initial commit
