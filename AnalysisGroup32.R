@@ -174,6 +174,23 @@ fig2b <- ggplot(res, aes(slope_dec, fill = group)) +
   theme_report
 save_fig("fig3b_slope_histogram_groups.png", fig2b)
 
+
+# Figure 3: fastest and slowest 15 countries, with 95% intervals --------------
+extremes <- bind_rows(head(res, 15), tail(res, 15)) %>%
+  mutate(Country = factor(Country, levels = rev(Country)))
+
+fig3 <- ggplot(extremes, aes(slope_dec, Country, colour = group)) +
+  geom_vline(xintercept = bench_slope * 10, linetype = "dashed") +
+  geom_linerange(aes(xmin = ci_low, xmax = ci_high)) +
+  geom_point(size = 2) +
+  scale_colour_manual(values = cols, name = NULL, drop = FALSE) +
+  labs(title = "Fastest- and slowest-warming countries, 1961\u20132022",
+       subtitle = "Points: warming rate with 95% interval; dashed line: benchmark",
+       x = "Warming rate (\u00B0C per decade)", y = NULL) +
+  theme_report
+save_fig("fig4_fastest_slowest.png", fig3, h = 8)
+
+
 # Figure 4: all countries ranked by z score -----------------------------------
 fig4 <- ggplot(res, aes(reorder(Country, z), z, fill = group)) +
   geom_col() +
