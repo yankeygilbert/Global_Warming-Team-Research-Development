@@ -129,3 +129,26 @@ fig3 <- ggplot(extremes, aes(slope_dec, Country, colour = group)) +
 
 ggsave("outputs/fig3_fastest_slowest.png", fig3, width = 8, height = 8, dpi = 300, bg = "white")
 
+# 3x3 contingency table comparing 1961-1991 vs 1992-2022 tertiles
+early <- df %>%
+  filter(Year <= 1991) %>%
+  group_by(Country) %>%
+  summarise(s1 = coef(lm(anom ~ Year))["Year"], .groups = "drop") %>%
+  mutate(early_grp = factor(ntile(s1, 3), labels = c("Low", "Middle", "High")))
+
+late <- df %>%
+  filter(Year >= 1992) %>%
+  group_by(Country) %>%
+  summarise(s2 = coef(lm(anom ~ Year))["Year"], .groups = "drop") %>%
+  mutate(late_grp = factor(ntile(s2, 3), labels = c("Low", "Middle", "High")))
+
+periods <- inner_join(early, late, by = "Country")
+tab <- table(`1961-1991` = periods$early_grp, `1992-2022` = periods$late_grp)
+addmargins(tab)
+
+chi <- chisq.test(tab)
+chi$expected
+chi
+
+write.csv(as.data.frame.matrix(addmargins(tab)), "outputs/contingency_table_3x3.csv")
+
