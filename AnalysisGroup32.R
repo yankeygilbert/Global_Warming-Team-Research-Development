@@ -9,7 +9,6 @@
 library(readr)
 library(dplyr)
 library(ggplot2)
-library(scales)
 
 data_file <- "long_format_annual_surface_temp.csv"
 out_dir   <- "outputs"

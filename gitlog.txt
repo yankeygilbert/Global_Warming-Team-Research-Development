@@ -1,3 +1,21 @@
+commit b0c41612a213153d00e6e9a27ba549658f7cd7b5
+Author: kjahnavi-13 <jk25abq@herts.ac.uk>
+Date:   Wed Dec 9 16:31:27 2026 +0000
+
+    Fastest and Slowest countries by warming rates --------------
+
+ AnalysisGroup32.R | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+commit f470785fb8409ce5c1e58c9670e090871783aed0
+Author: yankeygilbert <gy25aaa@herts.ac.uk>
+Date:   Wed Dec 9 13:19:39 2026 +0000
+
+     git ignore add file 'gitlog.txt' omitted from commits
+
+ gitlog.txt | 63 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+
 commit a2d11a8bba8bc0ebe0ae76c8e42407413aa450ec
 Author: melikajameiann <mj25ack@herts.ac.uk>
 Date:   Tue Dec 8 17:24:17 2026 +0000
@@ -5,6 +23,9 @@ Date:   Tue Dec 8 17:24:17 2026 +0000
     Implement contingency table analysis for country slopes
     
     Added a function to create a contingency table comparing country performance over two periods and save results.
+
+ AnalysisGroup32.R | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
 commit b6f52725792f1e1d64a9b39d5aa806812d7ed6f0
 Author: melikajameiann <mj25ack@herts.ac.uk>
@@ -14,11 +35,17 @@ Date:   Tue Dec 8 17:20:39 2026 +0000
     
     Added figures for benchmark trends and country warming rates, including annotations and save functionality.
 
+ AnalysisGroup32.R | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
 commit 5f9d0c523597f8a5c336972797c253405fe804cb
 Author: Lohitha135 <lt25abo@herts.ac.uk>
 Date:   Mon Dec 7 14:05:27 2026 +0000
 
     Added histogram for country warming rates
+
+ AnalysisGroup32.R | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 commit 475f93c2e78753588286d7ef4495f898ac0ac9f9
 Author: Lohitha135 <lt25abo@herts.ac.uk>
@@ -26,11 +53,17 @@ Date:   Mon Dec 7 13:59:31 2026 +0000
 
     Histogram of country warming rates
 
+ AnalysisGroup32.R | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+
 commit 568e524521d414701a0b04b738e3c08312d31bb8
 Author: Abdul Rasheed <rasheedmohammed160@gmail.com>
 Date:   Sat Dec 5 12:32:56 2026 +0000
 
     Add figure for countries ranked by z score in warming rates
+
+ AnalysisGroup32.R | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 commit 5781a143c1eb047e66e1871d1cfb72e8dc532431
 Author: yankeygilbert <gy25aaa@herts.ac.uk>
@@ -38,11 +71,17 @@ Date:   Thu Dec 3 13:19:11 2026 +0000
 
     Updated README.md
 
+ README.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
 commit 690036da6f46fc1fd37bbff802c515804d1176b6
 Author: yankeygilbert <gy25aaa@herts.ac.uk>
 Date:   Thu Dec 3 13:08:22 2026 +0000
 
     Updated README.md
+
+ README.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 commit bc148925d18dc4040b99de9e53d630d792f0f3d9
 Author: yankeygilbert <gy25aaa@herts.ac.uk>
@@ -50,14 +89,32 @@ Date:   Thu Dec 3 13:01:15 2026 +0000
 
     Added README.md
 
+ README.md | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
 commit 9a80cbe9a77026e82579af15c5a1be4807331fa7
 Author: yankeygilbert <gy25aaa@herts.ac.uk>
 Date:   Thu Dec 3 12:42:41 2026 +0000
 
     Initial basecode Push on analysis
 
+ .DS_Store                                |   Bin 0 -> 6148 bytes
+ AnalysisGroup32.R                        |   127 +
+ long_format_annual_surface_temp.csv      | 11223 +++++++++++++++++++++++++++++
+ outputs/contingency_table_2x2.csv        |     4 +
+ outputs/country_warming_rates.csv        |   182 +
+ outputs/fig1_benchmark_trend.png         |   Bin 0 -> 252603 bytes
+ outputs/fig3_slope_histogram_normal.png  |   Bin 0 -> 207425 bytes
+ outputs/fig3b_slope_histogram_groups.png |   Bin 0 -> 152922 bytes
+ outputs/fig4_fastest_slowest.png         |   Bin 0 -> 348529 bytes
+ outputs/fig6_z_scores.png                |   Bin 0 -> 141590 bytes
+ 10 files changed, 11536 insertions(+)
+
 commit 9b231e8511f9f145d4dba14bc65ed82b661f81e6
 Author: Gilbert Yankey <86690944+yankeygilbert@users.noreply.github.com>
 Date:   Fri Nov 13 14:29:45 2026 +0000
 
     Initial commit
+
+ LICENSE | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
